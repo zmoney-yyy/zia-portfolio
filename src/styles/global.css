@@ -118,6 +118,22 @@
     }
   }
 
+  /* Result line on each card: 18px, but scaled down just enough to stay on one line when the
+     text is long for the card width (e.g. "Agent activated 23 days earlier than control").
+     --chars is the text length; 0.44em is a safe average glyph width for Fraunces SemiBold.
+     Short lines are capped at 18px, so they look exactly as before. Floor is 11px. */
+  .metric-box {
+    container-type: inline-size;
+  }
+  .metric {
+    font-size: 18px;
+  }
+  @supports (font-size: 1cqw) {
+    .metric {
+      font-size: clamp(11px, calc(100cqw / (var(--chars) * 0.44)), 18px);
+    }
+  }
+
   .ask-input::placeholder {
     color: var(--color-night-muted);
     opacity: 1;
