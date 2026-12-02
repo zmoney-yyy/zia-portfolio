@@ -6,6 +6,7 @@ Rules: every line below comes from something Zia has said or confirmed in this p
 ## Role and background
 - Zia Hasheem is a Senior Product Marketing Manager at Salesforce.
 - Earlier at Salesforce he was a Senior Campaign Manager (Healthcare and Life Sciences, Health Cloud), 2018 to 2021.
+- 14 years in marketing, 8+ years at Salesforce, 5+ years in product marketing.
 - He is based in the Bay Area.
 - He is open to product marketing roles.
 - Outside work: father to two boys, enjoys cooking, rides a motorcycle.

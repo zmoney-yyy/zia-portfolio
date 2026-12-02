@@ -18,7 +18,7 @@ export const hero = {
   headlineBefore: 'I make products easy to understand and easy to ',
   headlineEmphasis: 'adopt',
   subhead:
-    'Senior product marketing manager with eight years at Salesforce, working the full product lifecycle. I work out how a product should be positioned, launch it, and stay on it with Product and Sales through onboarding and adoption, until customers can see why it matters to them.',
+    'Senior product marketing manager with more than eight years at Salesforce, working the full product lifecycle. I work out how a product should be positioned, launch it, and stay on it with Product and Sales through onboarding and adoption, until customers can see why it matters to them.',
   badge: 'Open to product marketing roles',
 };
 
@@ -50,6 +50,16 @@ export const howIWork = {
       title: 'Stay with it after launch',
       body: 'Launch day is the start. I stay on it through onboarding and adoption until customers get their first win.',
     },
+  ],
+};
+
+// Experience band, between How I work and About. content/chat-facts.md carries the same numbers.
+export const experience = {
+  ariaLabel: 'Experience',
+  items: [
+    { value: '14', label: 'years in marketing' },
+    { value: '8+', label: 'years at Salesforce' },
+    { value: '5+', label: 'years in product marketing' },
   ],
 };
 
