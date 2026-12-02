@@ -12,7 +12,7 @@ Rules: every line below comes from something Zia has said or confirmed in this p
 
 ## Confirmed claims by card
 - Foundations launch: he owned the launch from messaging to training. The month-one activation goal was beaten, hitting it in 3 weeks.
-- Agentforce launch: he set the GTM and created the launch assets. Customers who got the Agentforce emails reached a first agent 23 days sooner than a control group.
+- Agentforce launch: he set the GTM and created the launch assets. Customers in the test group activated Agentforce 23 days earlier than a control group.
 - Starter and Pro Suite adoption: he built the journey (entries, exits, content) and sold Product and Engineering on the use case. First log-in went from 2.8% to 9%. The programs brought in 10K+ new customers across Starter and Pro Suite.
 - Health Cloud for Payers launch: he set the plan, the audience (insurers) and the programs, working with Sales and Cloud Marketing teams in a highly regulated market. The campaign produced 12+ six-figure deals.
 - Healthcare and Life Sciences campaigns: he planned and ran the campaigns and owned lead acquisition strategy. They contributed +40% to marketing pipeline. The Health Cloud deals are included in that +40%, not added on top.

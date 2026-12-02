@@ -119,7 +119,7 @@
   }
 
   /* Result line on each card: 18px, but scaled down just enough to stay on one line when the
-     text is long for the card width (e.g. "Agent activated 23 days earlier than control").
+     text is long for the card width (e.g. "a long result line on a narrow card").
      --chars is the text length; 0.44em is a safe average glyph width for Fraunces SemiBold.
      Short lines are capped at 18px, so they look exactly as before. Floor is 11px. */
   .metric-box {

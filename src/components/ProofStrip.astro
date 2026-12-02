@@ -3,10 +3,10 @@ import { proof } from '../data/site';
 ---
 
 <section aria-label="Highlights" class="border-y border-ink">
-  <ul class="mx-auto m-0 flex max-w-[1120px] list-none flex-wrap gap-8 px-6 py-10">
+  <ul class="mx-auto m-0 grid max-w-[1120px] list-none grid-cols-1 gap-7 px-6 py-10 md:grid-cols-3">
     {
       proof.map((m) => (
-        <li class="min-w-0 flex-[1_1_220px]">
+        <li class="min-w-0 text-center">
           <div
             class="display text-[44px] leading-[1.05] tracking-[-0.02em] text-accent"
             data-count={m.count}
@@ -14,7 +14,7 @@ import { proof } from '../data/site';
           >
             {m.value}
           </div>
-          <div class="mt-2 text-base font-medium text-ink-2">{m.label}</div>
+          <div class="mx-auto mt-2 max-w-72 text-balance text-base font-medium text-ink-2">{m.label}</div>
         </li>
       ))
     }
