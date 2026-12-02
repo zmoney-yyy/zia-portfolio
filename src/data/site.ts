@@ -26,7 +26,7 @@ export const hero = {
 export const proof = [
   { value: '10K+', count: 10, suffix: 'K+', label: 'new customers across Starter and Pro Suite' },
   { value: '3 weeks', count: 3, suffix: ' weeks', label: 'to hit the Foundations month-one activation goal' },
-  { value: '23 days', count: 23, suffix: ' days', label: 'agent activated earlier than the control group' },
+  { value: '23 days', count: 23, suffix: ' days', label: 'Agentforce activated earlier than the control group' },
 ];
 
 export const workIntro = {
