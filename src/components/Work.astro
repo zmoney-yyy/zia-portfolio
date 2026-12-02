@@ -1,17 +1,20 @@
 ---
 import { getCollection } from 'astro:content';
 import { workIntro } from '../data/site';
+import { bindLastWords } from '../lib/text';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+// Natural line breaks; the last two words are bound so the heading never ends on a single word.
+const heading = bindLastWords(workIntro.heading);
 ---
 
 <section id="work" class="mx-auto max-w-[1120px] px-6 pb-10 pt-24" aria-labelledby="work-h">
   <p class="eyebrow mb-3.5">{workIntro.eyebrow}</p>
   <h2
     id="work-h"
-    class="display balance-heading mb-12 text-[clamp(1.875rem,4vw+0.5rem,2.3rem)] leading-[1.12]"
+    class="display pretty-heading mb-12 text-[clamp(1.875rem,4vw+0.5rem,2.3rem)] leading-[1.12]"
   >
-    {workIntro.heading}
+    {heading}
   </h2>
   <ul class="m-0 flex list-none flex-wrap gap-7 p-0">
     {
