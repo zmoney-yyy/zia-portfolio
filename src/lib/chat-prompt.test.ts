@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { about, hero, howIWork, proof } from '../data/site';
+import { about, experience, hero, howIWork, proof } from '../data/site';
 import { approvedFacts, buildSystemPrompt, withPrivateRules, type PromptProject } from './chat-prompt';
 
 const facts = readFileSync('content/chat-facts.md', 'utf8');
@@ -42,6 +42,13 @@ describe('chat system prompt', () => {
     expect(prompt).toContain('month-one activation goal'); // read as plain spaces
   });
 
+  it('has the experience line in the fact sheet, matching the page tiles', () => {
+    const line = experience.items.map((e) => `${e.value} ${e.label}`).join(', ');
+    expect(line).toBe('14 years in marketing, 8+ years at Salesforce, 5+ years in product marketing');
+    expect(facts).toContain(line);
+    expect(prompt).toContain(line);
+  });
+
   it('carries no email address, key or draft placeholder', () => {
     expect(prompt).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
     expect(prompt).not.toMatch(/sk-ant|TODO_/);
@@ -50,7 +57,7 @@ describe('chat system prompt', () => {
   it('introduces no number that is not in the page text or fact sheet', () => {
     const nums = (s: string) => new Set(s.match(/\d[\d.,]*/g)?.map((n) => n.replace(/[.,]+$/, '')) ?? []);
     const source =
-      [hero.subhead, ...proof.map((p) => p.value + p.label), ...projects.flatMap((p) => [p.num, p.blurb, p.metric]), ...howIWork.principles.map((w) => w.body), about.body].join('\n') +
+      [hero.subhead, ...proof.map((p) => p.value + p.label), ...projects.flatMap((p) => [p.num, p.blurb, p.metric]), ...howIWork.principles.map((w) => w.body), about.body, ...experience.items.map((e) => e.value + ' ' + e.label)].join('\n') +
       '\n' +
       approvedFacts(facts);
     const allowed = nums(source);

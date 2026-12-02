@@ -1,0 +1,25 @@
+---
+import { experience } from '../data/site';
+import { bindLastWords } from '../lib/text';
+
+// Static tilts, desktop only (700px and up). No animation and no hover effect.
+// The list has role="list" because Safari and VoiceOver drop list semantics when the list style is removed.
+const tilts = ['min-[700px]:rotate-[-1deg]', 'min-[700px]:rotate-[0.8deg]', 'min-[700px]:rotate-[-0.6deg]'];
+---
+
+<section aria-label={experience.ariaLabel} class="border-y border-ink bg-butter">
+  <div class="mx-auto max-w-[1120px] px-6 pb-16 pt-14">
+    <ul role="list" class="m-0 flex list-none flex-wrap gap-7 p-0">
+      {
+        experience.items.map((item, i) => (
+          <li
+            class={`box-border min-w-0 flex-[1_1_200px] rounded-2xl border-2 border-ink bg-card px-5 pb-[30px] pt-8 text-center shadow-[6px_6px_0_var(--color-ink)] ${tilts[i % tilts.length]}`}
+          >
+            <span class="display block text-[48px] leading-[1.05] tracking-[-0.02em] text-ink">{item.value}</span>{' '}
+            <span class="mt-4 block text-base font-medium text-ink-2">{bindLastWords(item.label)}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
