@@ -61,7 +61,10 @@ export function buildSystemPrompt(input: {
     '## About',
     site.about.heading,
     site.about.body,
-  ].join('\n');
+  ]
+    .join('\n')
+    // Non-breaking spaces (\u00A0) only control line wrapping on the page; the model sees plain spaces.
+    .replace(/\u00a0/g, ' ');
 
   return `You are the "Ask my portfolio" assistant on Zia Hasheem's portfolio site (zia.mba). You answer visitors' questions about Zia's work and background. Refer to Zia in the third person. Recruiters and hiring managers are your main audience.
 
