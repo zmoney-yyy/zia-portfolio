@@ -11,13 +11,13 @@ const sentences = howIWork.heading.match(/[^.!?]+[.!?]+/g)?.map((s) => s.trim())
     <p class="eyebrow mb-3.5">{howIWork.eyebrow}</p>
     <h2
       id="how-h"
-      class="display balance-heading mb-10 max-w-[720px] text-[clamp(1.875rem,4vw+0.5rem,2.5rem)] leading-[1.12]"
+      class="display balance-heading mb-10 text-[clamp(1.875rem,4vw+0.5rem,2.3rem)] leading-[1.12]"
     >
       {
         sentences.map((s, i) => (
           <>
             {i > 0 && ' '}
-            <span class={i === sentences.length - 1 ? 'block' : 'inline-block'}>{s}</span>
+            <span class={i === sentences.length - 1 ? 'block min-[1000px]:inline-block' : 'inline-block'}>{s}</span>
           </>
         ))
       }
