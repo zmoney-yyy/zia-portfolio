@@ -1,5 +1,9 @@
 ---
 import { howIWork } from '../data/site';
+
+// Split the heading into sentences so each one stays together. The text is unchanged and there are
+// no <br> tags, so it still reads (and is read by the chat prompt) as one heading.
+const sentences = howIWork.heading.match(/[^.!?]+[.!?]+/g)?.map((s) => s.trim()) ?? [howIWork.heading];
 ---
 
 <section class="mt-14 bg-cream-2" aria-labelledby="how-h">
@@ -7,9 +11,16 @@ import { howIWork } from '../data/site';
     <p class="eyebrow mb-3.5">{howIWork.eyebrow}</p>
     <h2
       id="how-h"
-      class="display mb-10 max-w-[720px] text-[clamp(1.875rem,4vw+0.5rem,2.5rem)] leading-[1.12]"
+      class="display balance-heading mb-10 text-[clamp(1.875rem,4vw+0.5rem,2.3rem)] leading-[1.12]"
     >
-      {howIWork.heading}
+      {
+        sentences.map((s, i) => (
+          <>
+            {i > 0 && ' '}
+            <span class={i === sentences.length - 1 ? 'block min-[1090px]:inline-block' : 'inline-block'}>{s}</span>
+          </>
+        ))
+      }
     </h2>
     <div class="flex flex-wrap gap-10">
       {

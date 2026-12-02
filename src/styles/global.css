@@ -134,6 +134,22 @@
     }
   }
 
+  /* Natural line breaks, but avoid a short last line (the heading also binds its last two words). */
+  .pretty-heading {
+    text-wrap: pretty;
+  }
+
+  /* Headings that should never leave a single word alone on the last line: `balance` where
+     supported, `pretty` as the fallback. */
+  .balance-heading {
+    text-wrap: pretty;
+  }
+  @supports (text-wrap: balance) {
+    .balance-heading {
+      text-wrap: balance;
+    }
+  }
+
   .ask-input::placeholder {
     color: var(--color-night-muted);
     opacity: 1;
