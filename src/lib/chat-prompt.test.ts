@@ -36,6 +36,12 @@ describe('chat system prompt', () => {
     expect(prompt).not.toMatch(/side[- ]business|side[- ]project|moonlight/i);
   });
 
+  it('treats a non-breaking space in the page text as a normal space', () => {
+    expect(proof[1].label).toContain('\u00a0'); // the banner label really contains one
+    expect(prompt).not.toMatch(/\u00a0/); // none reach the model
+    expect(prompt).toContain('month-one activation goal'); // read as plain spaces
+  });
+
   it('carries no email address, key or draft placeholder', () => {
     expect(prompt).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
     expect(prompt).not.toMatch(/sk-ant|TODO_/);
