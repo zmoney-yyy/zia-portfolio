@@ -33,10 +33,21 @@ Set these in **Vercel > Project > Settings > Environment Variables**. Nothing is
 | `PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | contact | Cloudflare Turnstile. The site key is public and inlined at **build** time, so set it before deploying. Add `zia.mba` (and `localhost` for dev) to the widget's hostnames in Cloudflare. |
 | `RESEND_FROM` | contact | Optional verified sender. Defaults to Resend's test sender. |
 | `UPSTASH_REDIS_REST_URL`/`_TOKEN` or `KV_REST_API_URL`/`_TOKEN` | both | Rate limits. Add Upstash Redis from the Vercel Marketplace. |
+| `CRON_SECRET` | keep-alive | At least 16 random characters (`openssl rand -hex 32`). Production scope. Vercel Cron sends it as `Authorization: Bearer <CRON_SECRET>`. |
 
 The contact form checks the Turnstile token server-side (after validation and the rate limit, before any email is sent) and rejects the request if it fails. With no `TURNSTILE_SECRET_KEY`, production refuses to send; local dev skips the check.
 
 In production the endpoints **fail closed** (a friendly "unavailable" message) if the rate-limit store is not configured. Local dev runs without it.
+
+## Redis keep-alive
+
+Upstash can mark an unused database inactive, which would take the rate limiter (and so chat and contact) offline. `vercel.json` has a daily cron (06:23 UTC) that calls `GET /api/keepalive`. The endpoint:
+
+- answers only requests carrying `Authorization: Bearer <CRON_SECRET>` (constant-time compare). With `CRON_SECRET` unset or shorter than 16 characters it refuses everything;
+- runs one `SET` with a 60-second expiry and a `GET` on a throwaway key;
+- returns an empty body (`204` ok, `401` unauthorized, `503` Redis problem) with `no-store` and `X-Robots-Tag: noindex`, and is not linked from the site or in the sitemap.
+
+Vercel runs crons only on the production deployment. After setting `CRON_SECRET`, redeploy, then check Settings, Cron Jobs.
 
 ## Indexing switch (`SITE_INDEXABLE`)
 

@@ -37,6 +37,8 @@ export default defineConfig({
       // the secret key is server-only and used by /api/contact to verify tokens.
       PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public', optional: true }),
       TURNSTILE_SECRET_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Shared secret for the daily /api/keepalive cron call. Vercel sends it as `Authorization: Bearer <value>`.
+      CRON_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
       UPSTASH_REDIS_REST_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
       UPSTASH_REDIS_REST_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
       KV_REST_API_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
