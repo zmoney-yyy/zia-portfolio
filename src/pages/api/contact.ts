@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { CONTACT } from '../../lib/config';
+import { CONTACT, FALLBACK } from '../../lib/config';
 import { validateContact } from '../../lib/validate';
 import { sendContactEmail } from '../../lib/email';
 import { check, clientId } from '../../lib/ratelimit';
@@ -34,7 +34,14 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   const ip = clientId(request, clientAddress);
   const gate = await check(
-    [{ name: 'contact', requests: CONTACT.perIp.requests, window: CONTACT.perIp.window }],
+    [
+      {
+        name: 'contact',
+        requests: CONTACT.perIp.requests,
+        window: CONTACT.perIp.window,
+        fallback: FALLBACK.contactPerIp,
+      },
+    ],
     ip,
   );
   if (gate === 'limited')

@@ -39,6 +39,8 @@ The contact form checks the Turnstile token server-side (after validation and th
 
 In production the endpoints **fail closed** (a friendly "unavailable" message) if the rate-limit store is not configured. Local dev runs without it.
 
+**If Redis is down or slow** (no answer within 3 s, or an error), the endpoints do not fail open. This instance stops calling Redis for 30 s and applies tight in-memory limits instead (`FALLBACK` in `src/lib/config.ts`: contact 2 per hour per IP; chat 5 per 10 minutes and 10 per day per IP, plus 30 chat requests per day per instance). They are per instance and best effort, so they are a brake during an outage, not the real limits. Unconfigured Redis in production still returns "unavailable".
+
 ## Redis keep-alive
 
 Upstash can mark an unused database inactive, which would take the rate limiter (and so chat and contact) offline. `vercel.json` has a daily cron (06:23 UTC) that calls `GET /api/keepalive`. The endpoint:

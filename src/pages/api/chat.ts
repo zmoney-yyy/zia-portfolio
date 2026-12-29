@@ -3,7 +3,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { getCollection } from 'astro:content';
 import { ANTHROPIC_API_KEY, CLAUDE_MODEL, CHAT_DAILY_LIMIT, CHAT_PRIVATE_RULES } from 'astro:env/server';
 import facts from '../../../content/chat-facts.md?raw';
-import { CHAT, DEFAULT_DAILY_CHAT_LIMIT, DEFAULT_MODEL } from '../../lib/config';
+import { CHAT, DEFAULT_DAILY_CHAT_LIMIT, DEFAULT_MODEL, FALLBACK } from '../../lib/config';
 import { buildSystemPrompt, withPrivateRules } from '../../lib/chat-prompt';
 import { validateChat } from '../../lib/validate';
 import { check, clientId, underDailyCap } from '../../lib/ratelimit';
@@ -51,15 +51,24 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   const gate = await check(
     [
-      { name: 'chat', requests: CHAT.perIp.requests, window: CHAT.perIp.window },
-      { name: 'chat-day', requests: CHAT.perIpDaily.requests, window: CHAT.perIpDaily.window },
+      { name: 'chat', requests: CHAT.perIp.requests, window: CHAT.perIp.window, fallback: FALLBACK.chatPerIp },
+      {
+        name: 'chat-day',
+        requests: CHAT.perIpDaily.requests,
+        window: CHAT.perIpDaily.window,
+        fallback: FALLBACK.chatPerIpDaily,
+      },
     ],
     clientId(request, clientAddress),
   );
   if (gate === 'limited') return json({ error: 'rate_limited' }, 429);
   if (gate === 'unavailable') return json({ error: 'unavailable' }, 503);
 
-  const cap = await underDailyCap('chat', CHAT_DAILY_LIMIT ?? DEFAULT_DAILY_CHAT_LIMIT);
+  const cap = await underDailyCap(
+    'chat',
+    CHAT_DAILY_LIMIT ?? DEFAULT_DAILY_CHAT_LIMIT,
+    FALLBACK.chatDailyPerInstance,
+  );
   if (cap !== 'ok') return json({ error: cap === 'limited' ? 'daily_cap' : 'unavailable' }, 503);
 
   // Questions are logged (no IPs, truncated) so Zia can see what recruiters ask.
